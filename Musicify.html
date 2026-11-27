@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Musicify — Yapin’ Music Status</title>
+<style>
+:root{--bg:#090d12;--panel:#111923;--panel2:#0d141c;--line:#23313d;--text:#edf4f7;--muted:#94a5b1;--green:#1ed760;--green2:#14b85a;--red:#ff6b72;--yellow:#f4c96b;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 500px at 90% -15%,#153728 0%,transparent 55%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.shell{max-width:980px;margin:0 auto;padding:32px 18px 64px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#1ed760,#138d45);color:#04130a;font-size:23px;font-weight:900;box-shadow:0 8px 30px #1ed76022}.brand h1{font-size:21px;letter-spacing:-.5px;margin:0}.brand p{margin:1px 0 0;color:var(--muted);font-size:12px}.tag{border:1px solid #28513b;color:#8de6ae;background:#102219;padding:6px 10px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.3px}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.panel{background:linear-gradient(180deg,#121c26,#0e151d);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 18px 60px #0003}.panel h2{font-size:15px;margin:0 0 4px;letter-spacing:-.2px}.sub{color:var(--muted);font-size:12px;margin:0 0 17px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.field{margin:12px 0}.field label{display:block;color:#c6d2d9;font-weight:650;font-size:12px;margin-bottom:6px}.field input,.field select{width:100%;background:#080e14;border:1px solid #2a3945;color:var(--text);border-radius:10px;padding:11px 12px;outline:none;font:inherit}.field input:focus,.field select:focus{border-color:#1ed760;box-shadow:0 0 0 3px #1ed76016}.hint{font-size:11px;color:var(--muted);margin-top:5px}.row{display:flex;gap:9px;align-items:center}.row>*{min-width:0}.row .field{flex:1}.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--green);color:#031108;font-weight:800;font-size:12px;cursor:pointer;transition:.15s}.btn:hover{background:#40e77d;transform:translateY(-1px)}.btn.secondary{background:#1a2935;color:#e7f0f4;border:1px solid #2a3b48}.btn.secondary:hover{background:#223643}.btn.danger{background:#35191d;color:#ffb4b8;border:1px solid #633137}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}.source{display:flex;align-items:center;gap:10px;padding:12px;background:#0b1219;border:1px solid #263540;border-radius:13px;margin:10px 0}.source .symbol{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:17px}.spotify{background:#133c28;color:#1ed760}.lastfm{background:#4b2022;color:#ff777e}.source strong{display:block;font-size:13px}.source small{color:var(--muted);font-size:11px}.source .source-action{margin-left:auto}.status{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:5px 9px;font-size:11px;color:#a9bac4;background:#17232d;border:1px solid #2a3a46}.dot{width:7px;height:7px;border-radius:50%;background:#657985}.dot.live{background:var(--green);box-shadow:0 0 10px #1ed76088}.player{display:flex;gap:14px;align-items:center;margin:15px 0 4px;padding:13px;background:#091119;border:1px solid #263540;border-radius:14px;min-height:92px}.cover{width:62px;height:62px;border-radius:10px;background:linear-gradient(135deg,#203b2c,#111d29);display:grid;place-items:center;font-size:23px;flex:none;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover}.track{min-width:0;flex:1}.track strong{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.track span{display:block;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.eyebrow{font-size:10px;color:#7f929e;font-weight:800;letter-spacing:1px}.wave{color:var(--green);font-size:20px}.preview{padding:12px 13px;border-radius:12px;background:#07100c;border:1px solid #20432e;color:#a6eabb;font-size:13px;word-break:break-word}.switchline{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:10px 0;border-top:1px solid #22313d}.switchline span{font-size:12px;color:#cad5db}.toggle{appearance:none;width:37px;height:21px;border-radius:99px;background:#3a4852;position:relative;cursor:pointer;flex:none;transition:.2s}.toggle:before{content:"";position:absolute;width:15px;height:15px;border-radius:50%;background:white;left:3px;top:3px;transition:.2s}.toggle:checked{background:#1aaf54}.toggle:checked:before{left:19px}.notice{padding:11px 12px;border:1px solid #604d25;background:#211b10;color:#e8d39b;border-radius:11px;font-size:11px;margin-top:13px}.notice strong{color:#fff0bf}.danger-note{border-color:#583239;background:#211317;color:#e7b7bc}.log{font:11px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;color:#93a7b4;background:#080e13;border:1px solid #23313d;border-radius:10px;padding:10px;max-height:100px;overflow:auto;white-space:pre-wrap}.foot{color:#728692;font-size:11px;text-align:center;margin:20px 0 0}.full{grid-column:1/-1}.hidden{display:none!important}details{margin-top:12px;color:var(--muted);font-size:12px}summary{cursor:pointer;color:#c8d4dc;font-weight:650}details ol{padding-left:19px}a{color:#7de6a2} @media(max-width:760px){.grid{grid-template-columns:1fr}.top{align-items:flex-start}.full{grid-column:auto}.shell{padding:20px 12px 40px}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top"><div class="brand"><div class="logo">♫</div><div><h1>Musicify</h1><p>Now-playing status for Yapin’ / Yapper</p></div></div><span class="tag">MUSIC STATUS</span></header>
+  <main class="grid">
+    <section class="panel">
+      <div class="section-head"><div><h2>Music connections</h2><p class="sub">Choose where Musicify reads your currently playing track.</p></div><span class="status"><i class="dot" id="connectionDot"></i><span id="connectionLabel">Not connected</span></span></div>
+      <div class="source"><div class="symbol spotify">●</div><div><strong>Spotify</strong><small>Live playback using Spotify sign-in</small></div><button class="btn secondary source-action" id="spotifyConnect">Connect</button></div>
+      <div class="field"><label for="spotifyClient">Spotify Client ID</label><input id="spotifyClient" placeholder="Paste your Spotify app Client ID"><div class="hint">Required for Spotify sign-in. No client secret is used.</div></div>
+      <div class="field"><label for="redirectUri">Spotify Redirect URI</label><input id="redirectUri" placeholder="https://your-hosted-page.example/Musicify.html"><div class="hint">This must exactly match a Redirect URI in your Spotify developer app.</div></div>
+      <div class="row" style="justify-content:flex-end"><button class="btn secondary" id="spotifyDisconnect">Disconnect Spotify</button></div>
+      <div class="source" style="margin-top:18px"><div class="symbol lastfm">♫</div><div><strong>Last.fm</strong><small>Read the public now-playing feed</small></div><button class="btn secondary source-action" id="lastfmSave">Save</button></div>
+      <div class="row"><div class="field"><label for="lastfmUser">Last.fm username</label><input id="lastfmUser" placeholder="Your Last.fm username"></div><div class="field"><label for="lastfmKey">Last.fm API key</label><input id="lastfmKey" placeholder="Your public API key"></div></div>
+      <div class="hint">Last.fm public profiles can be checked without entering your Last.fm password. Private feeds may not be available.</div>
+      <details><summary>How to connect Spotify</summary><ol><li>Open <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">Spotify Developer Dashboard</a> and create an app.</li><li>Copy its Client ID into Musicify.</li><li>Set the exact Redirect URI shown above in the Spotify app settings. The page must be hosted on HTTPS or localhost; opening this file directly as <code>file://</code> will not complete Spotify sign-in.</li><li>Save the Spotify app, then click Connect.</li></ol></details>
+    </section>
+
+    <section class="panel">
+      <h2>Music status</h2><p class="sub">Preview the track Musicify detects.</p>
+      <div class="eyebrow">CURRENT TRACK</div>
+      <div class="player"><div class="cover" id="cover">♫</div><div class="track"><strong id="trackName">Nothing playing yet</strong><span id="artistName">Connect Spotify or Last.fm</span><span class="eyebrow" id="albumName" style="margin-top:5px">—</span></div><div class="wave">♫</div></div>
+      <div class="field"><label for="provider">Music source</label><select id="provider"><option value="auto">Auto — Spotify, then Last.fm</option><option value="spotify">Spotify only</option><option value="lastfm">Last.fm only</option></select></div>
+      <div class="field"><label for="format">Custom activity format</label><input id="format" value="🎵 {track} — {artist}" maxlength="180"><div class="hint">Placeholders: {track}, {artist}, {album}. Activity is trimmed to 128 characters.</div></div>
+      <div class="eyebrow" style="margin:15px 0 7px">STATUS PREVIEW</div><div class="preview" id="preview">🎵 Track — Artist</div>
+      <div class="switchline" style="margin-top:14px"><span>Clear bot activity when music stops</span><input class="toggle" id="clearOnStop" type="checkbox" checked></div>
+      <div class="switchline"><span>Start monitoring automatically</span><input class="toggle" id="autoStart" type="checkbox"></div>
+      <div class="row" style="margin-top:16px"><button class="btn" id="startBtn" style="flex:1">Start Musicify</button><button class="btn secondary" id="stopBtn" disabled>Stop</button></div>
+    </section>
+
+    <section class="panel full">
+      <div class="section-head"><div><h2>Yapin’ / Yapper bot status</h2><p class="sub">Uses the official bot API status endpoint. This updates a bot account, not your personal account.</p></div><span class="status"><i class="dot" id="botDot"></i><span id="botLabel">Bot not connected</span></span></div>
+      <div class="row"><div class="field"><label for="apiBase">Bot API base URL</label><input id="apiBase" value="https://www.yapper.website/api/bot/v1"></div><div class="field"><label for="botToken">Bot token</label><input id="botToken" type="password" placeholder="Paste your bot token"></div></div>
+      <div class="row" style="justify-content:space-between;align-items:center"><div class="hint">Create a bot in Settings → Developer. Keep its token private.</div><button class="btn secondary" id="testBot">Connect bot</button></div>
+      <div class="switchline"><span>Remember bot token on this device (not recommended on shared devices)</span><input class="toggle" id="rememberToken" type="checkbox"></div>
+      <div class="notice"><strong>Compatibility note:</strong> Musicify is a standalone HTML page because Yapin’ does not publish a third-party settings-plugin interface. Its published rules prohibit scripts that automate normal user accounts. The official status API shown in the developer docs is for bot accounts.</div>
+      <div class="notice danger-note">Never paste your normal Yapin/Yapper account password or session cookies here. Musicify only needs a bot token for the supported status update.</div>
+      <details><summary>Where to get a bot token</summary><ol><li>Open Yapin’ / Yapper and go to Settings → Developer.</li><li>Create a bot and copy its token.</li><li>Paste the bot token above and press Connect bot. The token grants control over that bot, so do not share it.</li></ol></details>
+    </section>
+
+    <section class="panel full">
+      <div class="section-head"><div><h2>Activity log</h2><p class="sub">Musicify’s recent actions and connection errors.</p></div><button class="btn secondary" id="clearLog">Clear log</button></div>
+      <div class="log" id="log">[Musicify] Ready. Connect a music source and a bot account to begin.</div>
+    </section>
+  </main>
+  <p class="foot">Musicify is an independent community tool and is not affiliated with Spotify, Last.fm, Yapin’ or Yapper.</p>
+</div>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const STORE='musicify.settings.v1';
+const runtime={spotifyToken:null,spotifyRefresh:null,spotifyExpires:0,botToken:'',botName:'',running:false,timer:null,lastActivity:null,lastTrackKey:null,currentTrack:null,lastStatusAt:0};
+const defaults={spotifyClient:'',redirectUri:'',lastfmUser:'',lastfmKey:'',provider:'auto',format:'🎵 {track} — {artist}',apiBase:'https://www.yapper.website/api/bot/v1',clearOnStop:true,autoStart:false,rememberToken:false};
+let settings={...defaults};
+function log(message,kind='info'){
+  const el=$('log');const stamp=new Date().toLocaleTimeString();
+  el.textContent+=`\n[${stamp}] ${kind==='error'?'ERROR: ':''}${message}`;el.scrollTop=el.scrollHeight;
+}
+function load(){
+  try{settings={...defaults,...JSON.parse(localStorage.getItem(STORE)||'{}')};}catch{}
+  for(const id of ['spotifyClient','redirectUri','lastfmUser','lastfmKey','provider','format','apiBase','clearOnStop','autoStart','rememberToken']){
+    const el=$(id);if(!el)continue;const key=id;
+    if(el.type==='checkbox')el.checked=!!settings[key];else el.value=settings[key]??defaults[key]??'';
+  }
+  if(settings.rememberToken){runtime.botToken=localStorage.getItem('musicify.botToken')||'';$('botToken').value=runtime.botToken;}
+  refreshPreview();
+}
+function save(){
+  for(const id of ['spotifyClient','redirectUri','lastfmUser','lastfmKey','provider','format','apiBase','clearOnStop','autoStart','rememberToken']){
+    const el=$(id);settings[id]=el.type==='checkbox'?el.checked:el.value.trim();
+  }
+  try{localStorage.setItem(STORE,JSON.stringify(settings));}catch{}
+  if(settings.rememberToken){try{localStorage.setItem('musicify.botToken',runtime.botToken);}catch{}}
+  else{localStorage.removeItem('musicify.botToken');}
+}
+function setDot(id,labelId,text,live){$(id).classList.toggle('live',!!live);$(labelId).textContent=text;}
+function refreshPreview(){
+  const f=$('format').value||'🎵 {track} — {artist}';
+  $('preview').textContent=f.replaceAll('{track}','Track').replaceAll('{artist}','Artist').replaceAll('{album}','Album').slice(0,128);
+}
+function randomString(n=64){const b=new Uint8Array(n);crypto.getRandomValues(b);return btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+async function sha256(s){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return btoa(String.fromCharCode(...new Uint8Array(d))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function redirectUri(){return $('redirectUri').value.trim()||location.href.split('?')[0].split('#')[0];}
+function isUsableRedirect(uri){return /^https:\/\//i.test(uri)||/^http:\/\/localhost(?::\d+)?(?:\/|$)/i.test(uri)||/^http:\/\/127\.0\.0\.1(?::\d+)?(?:\/|$)/i.test(uri);}
+async function spotifyConnect(){
+  save();const client=$('spotifyClient').value.trim();const redir=redirectUri();
+  if(!client){alert('Enter your Spotify Client ID first.');return;}
+  if(!isUsableRedirect(redir)){alert('Spotify sign-in needs an HTTPS or localhost URL. This HTML file cannot use Spotify sign-in when opened directly as file://. Host it on HTTPS or localhost, then add that exact URL to your Spotify app Redirect URIs.');return;}
+  const verifier=randomString(64),challenge=await sha256(verifier),state=randomString(24);
+  sessionStorage.setItem('musicify.pkce.verifier',verifier);sessionStorage.setItem('musicify.pkce.state',state);
+  const u=new URL('https://accounts.spotify.com/authorize');
+  u.search=new URLSearchParams({client_id:client,response_type:'code',redirect_uri:redir,scope:'user-read-currently-playing user-read-playback-state',code_challenge_method:'S256',code_challenge:challenge,state}).toString();
+  location.assign(u.toString());
+}
+async function handleSpotifyCallback(){
+  const q=new URLSearchParams(location.search);const code=q.get('code');if(!code)return;
+  const state=q.get('state'),expected=sessionStorage.getItem('musicify.pkce.state'),verifier=sessionStorage.getItem('musicify.pkce.verifier');
+  if(!state||state!==expected||!verifier){log('Spotify callback did not match the saved sign-in request.','error');return;}
+  try{
+    const body=new URLSearchParams({client_id:$('spotifyClient').value.trim(),grant_type:'authorization_code',code,redirect_uri:redirectUri(),code_verifier:verifier});
+    const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});const j=await r.json();
+    if(!r.ok)throw new Error(j.error_description||j.error||'Token exchange failed');
+    runtime.spotifyToken=j.access_token;runtime.spotifyRefresh=j.refresh_token||null;runtime.spotifyExpires=Date.now()+(j.expires_in||3600)*1000;
+    sessionStorage.setItem('musicify.spotify.access',runtime.spotifyToken);if(runtime.spotifyRefresh)sessionStorage.setItem('musicify.spotify.refresh',runtime.spotifyRefresh);sessionStorage.setItem('musicify.spotify.expires',String(runtime.spotifyExpires));
+    history.replaceState({},document.title,location.pathname+location.hash);sessionStorage.removeItem('musicify.pkce.state');sessionStorage.removeItem('musicify.pkce.verifier');
+    setDot('connectionDot','connectionLabel','Spotify connected',true);log('Spotify account connected.');
+    if(settings.autoStart)start();
+  }catch(e){log('Spotify sign-in failed: '+e.message,'error');}
+}
+async function spotifyToken(){
+  if(!runtime.spotifyToken){runtime.spotifyToken=sessionStorage.getItem('musicify.spotify.access');runtime.spotifyRefresh=sessionStorage.getItem('musicify.spotify.refresh');runtime.spotifyExpires=Number(sessionStorage.getItem('musicify.spotify.expires')||0);}
+  if(!runtime.spotifyToken)return null;
+  if(Date.now()<runtime.spotifyExpires-60000)return runtime.spotifyToken;
+  if(!runtime.spotifyRefresh)return runtime.spotifyToken;
+  const body=new URLSearchParams({client_id:$('spotifyClient').value.trim(),grant_type:'refresh_token',refresh_token:runtime.spotifyRefresh});
+  const r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});const j=await r.json();
+  if(!r.ok)throw new Error(j.error_description||j.error||'Spotify token refresh failed');
+  runtime.spotifyToken=j.access_token;runtime.spotifyExpires=Date.now()+(j.expires_in||3600)*1000;if(j.refresh_token)runtime.spotifyRefresh=j.refresh_token;
+  sessionStorage.setItem('musicify.spotify.access',runtime.spotifyToken);sessionStorage.setItem('musicify.spotify.expires',String(runtime.spotifyExpires));if(runtime.spotifyRefresh)sessionStorage.setItem('musicify.spotify.refresh',runtime.spotifyRefresh);
+  return runtime.spotifyToken;
+}
+async function getSpotifyTrack(){
+  const token=await spotifyToken();if(!token)return null;
+  const r=await fetch('https://api.spotify.com/v1/me/player/currently-playing',{headers:{Authorization:'Bearer '+token}});
+  if(r.status===204)return null;
+  if(r.status===401){sessionStorage.removeItem('musicify.spotify.access');runtime.spotifyToken=null;throw new Error('Spotify login expired. Disconnect and connect Spotify again.');}
+  if(!r.ok)throw new Error('Spotify playback request failed ('+r.status+').');
+  const j=await r.json();if(!j||!j.is_playing||!j.item)return null;
+  const item=j.item;return {track:item.name||'Unknown track',artist:(item.artists||[]).map(x=>x.name).join(', ')||'Unknown artist',album:item.album?.name||'',image:item.album?.images?.[0]?.url||'',source:'Spotify',playing:true};
+}
+async function getLastfmTrack(){
+  const user=$('lastfmUser').value.trim(),key=$('lastfmKey').value.trim();if(!user||!key)return null;
+  const u=new URL('https://ws.audioscrobbler.com/2.0/');u.search=new URLSearchParams({method:'user.getrecenttracks',user,api_key:key,format:'json',limit:'1'}).toString();
+  const r=await fetch(u);if(!r.ok)throw new Error('Last.fm request failed ('+r.status+').');const j=await r.json();
+  if(j.error)throw new Error('Last.fm: '+j.message);
+  const raw=j.recenttracks?.track;const t=Array.isArray(raw)?raw[0]:raw;if(!t||t['@attr']?.nowplaying!=='true')return null;
+  return {track:t.name||'Unknown track',artist:t.artist?.['#text']||t.artist?.name||'Unknown artist',album:t.album?.['#text']||'',image:t.image?.slice(-1)?.[0]?.['#text']||'',source:'Last.fm',playing:true};
+}
+async function getCurrentTrack(){
+  const p=$('provider').value;
+  if(p==='spotify')return await getSpotifyTrack();
+  if(p==='lastfm')return await getLastfmTrack();
+  try{const s=await getSpotifyTrack();if(s)return s;}catch(e){if(!$('lastfmUser').value.trim())throw e;log('Spotify unavailable; trying Last.fm.');}
+  return await getLastfmTrack();
+}
+function formatActivity(t){return ($('format').value||'🎵 {track} — {artist}').replaceAll('{track}',t.track).replaceAll('{artist}',t.artist).replaceAll('{album}',t.album||'').replace(/\s{2,}/g,' ').trim().slice(0,128);}
+function renderTrack(t){
+  if(!t){$('trackName').textContent='Nothing playing right now';$('artistName').textContent='Waiting for the next track';$('albumName').textContent='—';$('cover').textContent='♫';$('cover').innerHTML='♫';return;}
+  $('trackName').textContent=t.track;$('artistName').textContent=t.artist;$('albumName').textContent=(t.album||t.source)+' · '+t.source;
+  if(t.image){$('cover').innerHTML='';const img=document.createElement('img');img.src=t.image;img.alt='Album art';$('cover').appendChild(img);}else $('cover').textContent='♫';
+  $('preview').textContent=formatActivity(t);
+}
+async function botRequest(path,method='GET',body){
+  const base=$('apiBase').value.trim().replace(/\/$/,'');const token=runtime.botToken||$('botToken').value.trim();if(!token)throw new Error('Enter a bot token first.');
+  const opt={method,headers:{Authorization:'Bot '+token,'Content-Type':'application/json'}};if(body!==undefined)opt.body=JSON.stringify(body);
+  const r=await fetch(base+path,opt);let j={};try{j=await r.json();}catch{}
+  if(!r.ok)throw new Error(j.error||j.message||('Bot API returned '+r.status));return j;
+}
+async function connectBot(){
+  runtime.botToken=$('botToken').value.trim();if(!runtime.botToken){alert('Paste your bot token first.');return;}
+  save();try{const me=await botRequest('/me');runtime.botName=me.display_name||me.username||me.name||'Bot';setDot('botDot','botLabel','Connected: '+runtime.botName,true);log('Connected to bot account '+runtime.botName+'.');}
+  catch(e){setDot('botDot','botLabel','Bot connection failed',false);log('Bot connection failed: '+e.message,'error');}
+}
+async function updateBotStatus(activity){
+  if(!runtime.botToken&&!$('botToken').value.trim())return;
+  if(activity===runtime.lastActivity&&Date.now()-runtime.lastStatusAt<60000)return;
+  const result=await botRequest('/me/status','PUT',{status:'online',activity:activity||''});
+  runtime.lastActivity=activity;runtime.lastStatusAt=Date.now();
+  log(activity?'Updated bot activity: '+activity:'Cleared bot activity.');
+}
+async function tick(){
+  if(!runtime.running)return;
+  try{
+    const t=await getCurrentTrack();
+    if(t){renderTrack(t);const key=t.track+'|'+t.artist+'|'+t.album;if(key!==runtime.lastTrackKey){runtime.lastTrackKey=key;const activity=formatActivity(t);if(runtime.botToken||$('botToken').value.trim())await updateBotStatus(activity);else log('Track detected. Connect a bot to publish this status.');}}
+    else{renderTrack(null);runtime.lastTrackKey=null;if($('clearOnStop').checked&&(runtime.botToken||$('botToken').value.trim()))await updateBotStatus('');}
+    setDot('connectionDot','connectionLabel',t?'Listening via '+t.source:'Connected · waiting for music',!!t);
+  }catch(e){log(e.message,'error');}
+}
+function start(){
+  save();if(runtime.running)return;
+  if(!$('spotifyClient').value.trim()&&!($('lastfmUser').value.trim()&&$('lastfmKey').value.trim())){alert('Connect Spotify or enter a Last.fm username and API key first.');return;}
+  runtime.running=true;$('startBtn').disabled=true;$('stopBtn').disabled=false;log('Musicify monitoring started.');tick();runtime.timer=setInterval(tick,20000);
+}
+function stop(){runtime.running=false;if(runtime.timer)clearInterval(runtime.timer);runtime.timer=null;$('startBtn').disabled=false;$('stopBtn').disabled=true;setDot('connectionDot','connectionLabel','Monitoring stopped',false);log('Musicify monitoring stopped.');}
+function disconnectSpotify(){runtime.spotifyToken=null;runtime.spotifyRefresh=null;runtime.spotifyExpires=0;['musicify.spotify.access','musicify.spotify.refresh','musicify.spotify.expires'].forEach(k=>sessionStorage.removeItem(k));setDot('connectionDot','connectionLabel','Spotify disconnected',false);log('Spotify disconnected.');}
+$('spotifyConnect').addEventListener('click',spotifyConnect);
+$('spotifyDisconnect').addEventListener('click',disconnectSpotify);
+$('lastfmSave').addEventListener('click',()=>{save();log('Last.fm settings saved.');});
+$('testBot').addEventListener('click',connectBot);
+$('startBtn').addEventListener('click',start);$('stopBtn').addEventListener('click',stop);
+$('clearLog').addEventListener('click',()=>$('log').textContent='[Musicify] Log cleared.');
+$('format').addEventListener('input',refreshPreview);
+['spotifyClient','redirectUri','lastfmUser','lastfmKey','provider','apiBase','clearOnStop','autoStart','rememberToken'].forEach(id=>$(id).addEventListener('change',save));
+$('botToken').addEventListener('change',()=>{runtime.botToken=$('botToken').value.trim();save();});
+load();
+const existing=sessionStorage.getItem('musicify.spotify.access');if(existing){runtime.spotifyToken=existing;runtime.spotifyRefresh=sessionStorage.getItem('musicify.spotify.refresh');runtime.spotifyExpires=Number(sessionStorage.getItem('musicify.spotify.expires')||0);setDot('connectionDot','connectionLabel','Spotify session ready',true);}
+handleSpotifyCallback();
+})();
+</script>
+</body>
+</html>
